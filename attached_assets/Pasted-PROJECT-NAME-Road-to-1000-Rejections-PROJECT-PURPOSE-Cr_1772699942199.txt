@@ -1,0 +1,245 @@
+PROJECT NAME
+Road to 1000 Rejections
+
+PROJECT PURPOSE
+Create a lightweight, visually striking web application that tracks rejection as a measure of effort and persistence. The philosophy is that every rejection means the user tried something difficult and is progressing toward success. The system tracks attempts that result in rejection and moves the user toward a goal of 1000 rejections.
+
+The application should feel motivating, competitive, and slightly gamified. It should look modern, colorful, and unique. Avoid generic productivity or corporate dashboard designs.
+
+ARCHITECTURE
+
+Frontend
+Next.js
+
+Backend
+Supabase
+
+Database
+PostgreSQL through Supabase
+
+Hosting
+Vercel
+
+Use Supabase for authentication, database storage, and row-level security. The application should be minimal, lightweight, and fast.
+
+USERS
+
+The system has only two users. No registration is allowed.
+
+User 1
+Username: Tonny
+Password: Noidea@1207
+
+User 2
+Username: VDG
+Password: Noidea@1000
+
+Rules:
+
+* Users can log in using username and password.
+* Each user can create and edit only their own goals.
+* Each user can see the other user's goals and rejection progress.
+* Users cannot edit or delete the other user's data.
+
+CORE CONCEPT
+
+Each user is attempting to reach a total of 1000 rejections.
+
+Every rejection logged increases their counter.
+
+Example progression:
+1 / 1000
+2 / 1000
+42 / 1000
+135 / 1000
+
+Rejections represent effort and persistence. The interface should reinforce this idea with positive feedback messages when a rejection is logged.
+
+DATABASE STRUCTURE
+
+Users table
+id
+username
+password_hash
+created_at
+
+Goals table
+id
+user_id
+title
+description
+created_at
+
+Rejections table
+id
+user_id
+goal_id
+description
+proof_url (optional)
+created_at
+
+APPLICATION PAGES
+
+LOGIN PAGE
+
+A simple login screen with a modern colorful design.
+
+Fields:
+username
+password
+
+After login the user is redirected to their dashboard.
+
+DASHBOARD
+
+The dashboard is the main interface.
+
+Show a large headline:
+
+Road to 1000 Rejections
+
+Display the user’s progress prominently.
+
+Example:
+
+Tonny
+42 / 1000
+
+VDG
+18 / 1000
+
+Include a large progress bar that visually represents the journey to 1000.
+
+Dashboard elements:
+
+Total rejection count
+Recent rejection entries
+User goals list
+Quick button to log a new rejection
+View other user’s progress
+
+The rejection counter should be the most visually dominant element.
+
+GOALS PAGE
+
+Users can create and manage personal goals.
+
+Example goals:
+
+Apply for jobs
+Pitch startup idea
+Cold email founders
+Investor outreach
+Gym physique transformation
+
+Fields for creating goals:
+
+Goal title
+Description
+
+Rules:
+Users can edit and delete only their own goals.
+Users can view both users’ goals.
+
+LOG REJECTION PAGE
+
+This page allows users to record a rejection event.
+
+Fields:
+
+Select goal
+Description or notes
+Optional proof upload (screenshot or document)
+
+When the user submits:
+
+A new record is inserted into the rejections table and the user’s rejection counter increases automatically.
+
+After submission show a motivational message such as:
+
+“Rejection logged. Progress continues.”
+“You are now 43 / 1000. Keep going.”
+
+PROGRESS PAGE
+
+A dedicated page that shows both users’ progress toward 1000 rejections.
+
+Example layout:
+
+Road to 1000 Rejections
+
+Tonny
+████████░░░░░░░░░░
+42 / 1000
+
+VDG
+████░░░░░░░░░░░░░░
+18 / 1000
+
+This page should feel like a leaderboard or competition board.
+
+REPORTS PAGE
+
+Display simple analytics about rejection activity.
+
+Charts should include:
+
+Total rejections
+Rejections over time
+Rejections by goal
+
+Keep the charts simple and clean.
+
+DESIGN REQUIREMENTS
+
+The interface must be colorful, modern, and non-generic.
+
+Use:
+
+Dark background
+Bright gradient accents
+Bold typography
+Large counters
+Animated progress bars
+
+Avoid corporate dashboard aesthetics.
+
+The design should feel slightly like a game interface or achievement tracker.
+
+Use strong colors for progress indicators such as orange, purple, cyan, and neon gradients.
+
+Make the rejection counter visually dominant on the dashboard.
+
+PERMISSIONS AND SECURITY
+
+Use Supabase row-level security policies.
+
+Rules:
+
+Users can only modify rows where user_id matches their own account.
+Users can read all rejection data and goals from both users.
+Users cannot update or delete the other user’s records.
+
+PERFORMANCE
+
+Keep the application minimal and fast.
+
+Avoid unnecessary dependencies.
+Use simple components.
+Optimize for quick load times.
+
+USER EXPERIENCE
+
+The interface should celebrate persistence.
+
+When a rejection is logged show encouraging feedback messages such as:
+
+“Another rejection earned.”
+“Progress continues.”
+“You’re one step closer to 1000.”
+
+The overall tone should be motivating and focused on effort rather than failure.
+
+FINAL GOAL
+
+Create a lightweight accountability system that tracks persistence through rejection, allowing two users to compete and monitor their progress toward 1000 rejections.
